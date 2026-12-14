@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pets — PawCare Adoption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="pets">
+  <nav class="navbar">
+    <a class="brand" href="index.html">PawCare Adoption</a>
+    <div class="nav-links" id="navLinks"></div>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin-bottom: 0.75rem;">Pets Directory</h1>
+    <div id="alertBox" class="alert"></div>
+
+    <div class="filters">
+      <select id="filterType">
+        <option value="">All Types</option>
+        <option value="Dog">Dog</option>
+        <option value="Cat">Cat</option>
+        <option value="Bird">Bird</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <select id="filterStatus">
+        <option value="">All Statuses</option>
+        <option value="Available">Available</option>
+        <option value="Adopted">Adopted</option>
+        <option value="Fostered">Fostered</option>
+      </select>
+
+      <select id="filterLimit">
+        <option value="6">6 per page</option>
+        <option value="10" selected>10 per page</option>
+        <option value="20">20 per page</option>
+      </select>
+
+      <button class="btn btn-sm" id="resetFiltersBtn">Reset</button>
+    </div>
+
+    <div id="petsGrid" class="grid"></div>
+
+    <div class="pagination">
+      <button class="btn btn-sm" id="prevPageBtn">Previous</button>
+      <span id="pageInfo">Page 1</span>
+      <button class="btn btn-sm" id="nextPageBtn">Next</button>
+    </div>
+
+    <!-- Admin Section (visible only when logged-in user has role === "admin") -->
+    <section id="adminSection" class="admin-panel" style="display: none;">
+      <h2>Admin Controls</h2>
+
+      <div class="card" style="margin-top: 0.75rem;">
+        <h3 style="margin-bottom: 0.5rem;">Status Report (Aggregation)</h3>
+        <div id="dashboardStats" class="stats-row">
+          <span class="meta">Loading stats...</span>
+        </div>
+        <button class="btn btn-sm" id="runRollbackBtn">Test Transaction Rollback</button>
+      </div>
+
+      <div class="card" style="margin-top: 1rem;">
+        <h3 id="petFormTitle" style="margin-bottom: 0.75rem;">Add New Pet</h3>
+        <form id="petForm">
+          <input type="hidden" id="editPetId" />
+          <div class="grid">
+            <div class="form-group">
+              <label for="petName">Name</label>
+              <input type="text" id="petName" required placeholder="Buddy" />
+            </div>
+            <div class="form-group">
+              <label for="petType">Type</label>
+              <select id="petType" required>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Bird">Bird</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="petAge">Age</label>
+              <input type="number" id="petAge" min="0" required placeholder="2" />
+            </div>
+            <div class="form-group">
+              <label for="petBreed">Breed</label>
+              <input type="text" id="petBreed" required placeholder="Labrador" />
+            </div>
+            <div class="form-group" id="petStatusGroup" style="display: none;">
+              <label for="petStatus">Status</label>
+              <select id="petStatus">
+                <option value="Available">Available</option>
+                <option value="Adopted">Adopted</option>
+                <option value="Fostered">Fostered</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button type="submit" class="btn btn-primary" id="petSubmitBtn">Add Pet</button>
+            <button type="button" class="btn" id="cancelEditBtn" style="display: none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Pet Adoption & Foster Care System</footer>
+  <script src="app.js"></script>
+</body>
+</html>

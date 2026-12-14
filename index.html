@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Adoption & Foster Care</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <nav class="navbar">
+    <a class="brand" href="index.html">PawCare Adoption</a>
+    <div class="nav-links" id="navLinks"></div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Find a Loving Pet or Offer Foster Care</h1>
+      <p>
+        Browse available pets, submit adoption or foster requests, and manage listings
+        backed by Flask and MongoDB.
+      </p>
+      <div class="card-actions" style="margin-top: 1.1rem;">
+        <a class="btn btn-primary" href="pets.html">Browse Pets</a>
+        <a class="btn" href="signup.html">Create Account</a>
+      </div>
+    </section>
+
+    <div id="alertBox" class="alert"></div>
+
+    <h2 style="margin-bottom: 0.9rem;">Backend & Database Status</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>API & MongoDB Health</h3>
+        <p class="meta" id="healthText">Checking connection...</p>
+        <button class="btn btn-sm" id="checkHealthBtn">Refresh Status</button>
+      </div>
+      <div class="card">
+        <h3>Quick Actions</h3>
+        <p class="meta">View pets with status/type filters and pagination.</p>
+        <a class="btn btn-primary btn-sm" href="pets.html">Go to Pets</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Pet Adoption & Foster Care System</footer>
+  <script src="app.js"></script>
+</body>
+</html>

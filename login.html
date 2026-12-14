@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — PawCare Adoption</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="login">
+  <nav class="navbar">
+    <a class="brand" href="index.html">PawCare Adoption</a>
+    <div class="nav-links" id="navLinks"></div>
+  </nav>
+
+  <main class="container">
+    <div class="card auth-box">
+      <h1 style="margin-bottom: 0.4rem;">Login</h1>
+      <p class="meta">Sign in to adopt or foster pets.</p>
+
+      <div id="alertBox" class="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+
+      <p class="meta" style="margin-top: 1rem; margin-bottom: 0;">
+        Don't have an account? <a href="signup.html">Sign up</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">Pet Adoption & Foster Care System</footer>
+  <script src="app.js"></script>
+</body>
+</html>
