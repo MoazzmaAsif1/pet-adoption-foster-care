@@ -8,6 +8,31 @@ const state = {
   totalPages: 1
 };
 
+function getTheme() {
+  const saved = localStorage.getItem("theme");
+  return saved === "light" ? "light" : "dark";
+}
+
+function applyTheme(theme) {
+  const normalized = theme === "light" ? "light" : "dark";
+  localStorage.setItem("theme", normalized);
+  document.documentElement.dataset.theme = normalized;
+
+  const toggleBtn = document.getElementById("themeToggleBtn");
+  if (toggleBtn) {
+    toggleBtn.textContent = normalized === "dark" ? "Light Mode" : "Dark Mode";
+    toggleBtn.setAttribute(
+      "aria-label",
+      normalized === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+}
+
+function toggleTheme() {
+  const current = getTheme();
+  applyTheme(current === "dark" ? "light" : "dark");
+}
+
 function getToken() {
   return localStorage.getItem("token");
 }
@@ -106,7 +131,15 @@ function renderNavbar() {
     html += link("login.html", "Login", "login") + link("signup.html", "Sign Up", "signup");
   }
 
+  html += `<button type="button" class="btn btn-sm" id="themeToggleBtn">Light Mode</button>`;
+
   nav.innerHTML = html;
+  applyTheme(getTheme());
+
+  const themeBtn = document.getElementById("themeToggleBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", toggleTheme);
+  }
 
   const logoutBtn = document.getElementById("logoutBtn");
   if (logoutBtn) {
@@ -516,7 +549,10 @@ function initPets() {
 
 // ---------------- BOOTSTRAP ----------------
 
+applyTheme(getTheme());
+
 document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(getTheme());
   renderNavbar();
   const page = document.body.dataset.page;
   if (page === "home") initHome();
