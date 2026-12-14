@@ -12,7 +12,7 @@ A full-stack web application for browsing pets, managing adoption and foster car
 - **Large Dataset Seeding:** Script (`seed.py`) to populate up to 10,000 pet records for performance testing.
 
 ## Project Structure
-- `app.py` — Flask REST API backend (add your Flask entry file)
+- `app.py` — Flask REST API backend 
 - `setup_database.py` — MongoDB schema validation, indexes, aggregation, concurrency, and transaction setup
 - `seed.py` — Seeds sample/large dataset into `pets`
 - `create_admin.py` — CLI script to create or promote an admin user
